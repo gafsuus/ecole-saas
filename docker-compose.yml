@@ -1,0 +1,25 @@
+# Lancer :  docker compose up --build        Ouvrir : http://localhost:3000
+# Arrêter : docker compose down              (les données restent dans le volume « ecole-data »)
+# ⚠ Si vous aviez lancé l'ancienne version (mono-école) : docker compose down -v avant de relancer.
+# Tout effacer (⚠ supprime la base) : docker compose down -v
+services:
+  ecole:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      DATA_DIR: /data
+      # Super-administrateur de la plateforme (créé au 1er démarrage, base vide) :
+      SUPERADMIN_EMAIL: ${SUPERADMIN_EMAIL:-super@plateforme.tn}
+      SUPERADMIN_PASSWORD: ${SUPERADMIN_PASSWORD:-Super@1234}
+      # 1 = crée 2 établissements de démonstration (mot de passe public Demo@1234). Mettre 0 pour de vraies données.
+      SEED_DEMO: ${SEED_DEMO:-1}
+      # 1 = autorise la création d'un établissement depuis la page de connexion
+      ALLOW_SCHOOL_SIGNUP: ${ALLOW_SCHOOL_SIGNUP:-0}
+    volumes:
+      - ecole-data:/data
+    restart: unless-stopped
+
+volumes:
+  ecole-data:

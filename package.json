@@ -1,0 +1,27 @@
+{
+  "name": "ecole-primaire",
+  "version": "1.0.0",
+  "description": "Plateforme SaaS multi-établissements de gestion scolaire + BI",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/e2e.js",
+    "start:demo": "SEED_DEMO=1 node server.js",
+    "backup": "node scripts/backup.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.0.3",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.3.1",
+    "pdfkit": "^0.20.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
