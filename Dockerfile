@@ -19,7 +19,6 @@ COPY . .
 
 # Dossier persistant (base SQLite, fichiers déposés, clé de session)
 RUN mkdir -p /data && chown -R node:node /data /app
-VOLUME ["/data"]
 
 USER node
 EXPOSE 3000
